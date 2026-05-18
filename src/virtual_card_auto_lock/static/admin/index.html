@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Card Auto Lock — Admin</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Virtual Card Auto Lock</h1>
+      <p class="subtitle">Admin console — programs, cards, and policy actions</p>
+    </div>
+    <span class="status-pill" id="healthBadge">Checking API…</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Programs</h2>
+      <form id="programForm" class="form-grid">
+        <label>Program name<input name="program_name" required placeholder="Engineering Spend" /></label>
+        <label class="checkbox"><input type="checkbox" name="lock_on_expiration" checked /> Lock on expiration</label>
+        <label class="checkbox"><input type="checkbox" name="lock_on_lost_or_stolen" checked /> Lock on lost/stolen</label>
+        <label class="checkbox"><input type="checkbox" name="lock_on_overdraft" checked /> Lock on overdraft</label>
+        <label>Overdraft grace ($)<input name="overdraft_grace_amount" type="number" step="0.01" value="0" /></label>
+        <label>Expiration grace (days)<input name="expiration_grace_days" type="number" value="0" /></label>
+        <button type="submit" class="btn primary">Onboard program</button>
+      </form>
+      <ul id="programList" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Cards <span id="selectedProgramLabel" class="muted"></span></h2>
+      <form id="cardForm" class="form-grid" hidden>
+        <label>Holder name<input name="holder_name" required /></label>
+        <label>Last four<input name="last_four" pattern="\d{4}" maxlength="4" required placeholder="4242" /></label>
+        <label>Expiration<input name="expiration_date" type="date" required /></label>
+        <label>Credit limit<input name="credit_limit" type="number" step="0.01" required /></label>
+        <label>Available balance<input name="available_balance" type="number" step="0.01" /></label>
+        <button type="submit" class="btn primary">Issue card</button>
+      </form>
+      <p id="cardHint" class="hint">Create a program (left), then click it in the list to unlock this form.</p>
+      <ul id="cardList" class="list"></ul>
+    </section>
+
+    <section class="panel panel-wide">
+      <h2>Card detail</h2>
+      <div id="cardDetail" class="detail empty">Select a card to view details and actions.</div>
+      <h3>Lock events</h3>
+      <ul id="lockEvents" class="list compact"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/admin/app.js" defer></script>
+</body>
+</html>
