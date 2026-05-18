@@ -2,7 +2,7 @@
 
 Policy-driven auto-lock for virtual card programs — expiration, lost/stolen, and overdraft. Includes **PostgreSQL persistence** and a **web admin UI**.
 
-**Repository:** https://github.com/RonniRodriguez/virtual-card-auto-lock
+**Repository:** https://github.com/RonniRodriguez/virtual-card-lock
 
 ## Features
 
